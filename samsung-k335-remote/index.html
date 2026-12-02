@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="color-scheme" content="dark light">
+  <title>K335 Télécommande</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Samsung HW-K335</h1>
+      <p id="status" class="status" aria-live="polite">—</p>
+    </div>
+    <button id="btn-power" class="power" data-action="power" aria-pressed="false">Marche / Veille</button>
+  </header>
+
+  <main>
+    <p id="toast" class="toast" role="status" hidden></p>
+
+    <section class="card" aria-labelledby="t-src">
+      <h2 id="t-src">Entrée</h2>
+      <div class="chips" id="sources"></div>
+      <p class="hint">Le bouton SOURCE fait défiler les entrées dans l’ordre D.IN → AUX → BT → TV → USB (ordre supposé, à confirmer).</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-vol">
+      <h2 id="t-vol">Volume</h2>
+      <div class="row volume">
+        <button class="round" data-action="volume" data-delta="-1" aria-label="Baisser le volume">−</button>
+        <output id="vol-value" aria-label="Niveau estimé">—</output>
+        <button class="round" data-action="volume" data-delta="1" aria-label="Monter le volume">+</button>
+        <button class="pill" id="btn-mute" data-action="mute" aria-pressed="false">Muet</button>
+      </div>
+      <p class="hint">Niveau estimé par l’application (échelle de la barre non documentée).</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-mode">
+      <h2 id="t-mode">Mode son (SOUND EFFECT)</h2>
+      <div class="chips" id="sound-modes"></div>
+      <div class="toggles">
+        <button class="pill" id="btn-surround" data-action="surround" aria-pressed="false">Surround</button>
+        <button class="pill" id="btn-apl" data-action="autoPowerLink" aria-pressed="false" title="Appui long sur la touche t ; entrée D.IN uniquement">Auto Power Link</button>
+        <button class="pill" id="btn-drc" data-action="drc" aria-pressed="false" title="Appui long sur SOUND EFFECT ; en veille uniquement">DRC (veille)</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-tone">
+      <h2 id="t-tone">Réglages tonaux (SOUND CONTROL)</h2>
+      <div class="chips" id="tones"></div>
+      <div class="row tone">
+        <button class="round" data-action="adjustTone" data-delta="-1" aria-label="Diminuer">−</button>
+        <output id="tone-value">—</output>
+        <button class="round" data-action="adjustTone" data-delta="1" aria-label="Augmenter">+</button>
+      </div>
+      <dl class="values" id="tone-values"></dl>
+    </section>
+
+    <section class="card" aria-labelledby="t-eq">
+      <h2 id="t-eq">Égaliseur 7 bandes</h2>
+      <div class="toggles">
+        <button class="pill" data-action="eqEnter" id="btn-eq-enter">Entrer (appui long SOUND CONTROL)</button>
+        <button class="pill" data-action="eqExit">Quitter</button>
+      </div>
+      <div class="chips" id="eq-bands"></div>
+      <div class="row tone">
+        <button class="round" data-action="eqAdjust" data-delta="-1" aria-label="Diminuer la bande">−</button>
+        <output id="eq-value">—</output>
+        <button class="round" data-action="eqAdjust" data-delta="1" aria-label="Augmenter la bande">+</button>
+      </div>
+      <p class="hint">Bandes et navigation à vérifier sur la barre : le manuel ne détaille pas le pas de navigation.</p>
+    </section>
+
+    <section class="card" data-needs="USB" aria-labelledby="t-play">
+      <h2 id="t-play">Lecture USB</h2>
+      <div class="row playback">
+        <button class="pill" data-action="prev" aria-label="Piste précédente">⏮</button>
+        <button class="pill big" id="btn-play" data-action="play" aria-pressed="false">Lecture / Pause</button>
+        <button class="pill" data-action="next" aria-label="Piste suivante">⏭</button>
+      </div>
+      <p class="hint">Répétition</p>
+      <div class="chips" id="repeat-modes"></div>
+    </section>
+
+    <section class="card" data-needs="BT" aria-labelledby="t-bt">
+      <h2 id="t-bt">Bluetooth</h2>
+      <div class="toggles">
+        <button class="pill" id="btn-bt-power" data-action="btPower" aria-pressed="false">Bluetooth POWER ON</button>
+      </div>
+      <ol class="steps">
+        <li>Sélectionnez l’entrée BT : la barre affiche <strong>BT READY</strong>.</li>
+        <li>Sur le téléphone, ouvrez le Bluetooth et choisissez « [AV] Samsung Soundbar K-Series ».</li>
+        <li>Une seule source Bluetooth à la fois : supprimez l’ancien appairage si la connexion échoue.</li>
+        <li>Lecture, pause, piste suivante : pilotées depuis le téléphone (non disponibles sur la télécommande en mode BT).</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="t-tv">
+      <h2 id="t-tv">Mode télécommande TV</h2>
+      <div class="toggles">
+        <button class="pill" id="btn-tv-remote" data-action="tvRemote" aria-pressed="false">Activer (appui long SOUND)</button>
+      </div>
+      <p class="hint">Quand ce mode est actif, seuls le volume et le muet répondent.</p>
+    </section>
+
+    <section class="card" data-needs="AUX" aria-labelledby="t-aux">
+      <h2 id="t-aux">Arrêt automatique (entrée AUX)</h2>
+      <div class="toggles">
+        <button class="pill" id="btn-apd" data-action="autoPowerDown" aria-pressed="false">Arrêt auto 8 h</button>
+      </div>
+    </section>
+
+    <details class="card settings">
+      <summary>Connexion et journal</summary>
+      <form id="settings" class="form">
+        <label>Mode de commande
+          <select id="set-mode">
+            <option value="simulation">Simulation (aucun matériel)</option>
+            <option value="ir">Émetteur IR (HTTP local)</option>
+          </select>
+        </label>
+        <label>Adresse de l’émetteur IR
+          <input id="set-url" type="url" inputmode="url" placeholder="http://192.168.1.50" autocomplete="off">
+        </label>
+        <label>Délai entre appuis (ms)
+          <input id="set-gap" type="number" min="50" max="1000" step="10">
+        </label>
+        <p id="codes-status" class="hint"></p>
+        <div class="toggles">
+          <button class="pill" type="submit">Enregistrer</button>
+          <button class="pill danger" id="btn-reset" type="button">Réinitialiser l’état mémorisé</button>
+        </div>
+      </form>
+      <h3>Journal</h3>
+      <ul id="log" class="log"></ul>
+    </details>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

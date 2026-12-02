@@ -1,0 +1,10 @@
+{
+  "name": "samsung-k335-remote",
+  "version": "1.0.0",
+  "description": "Application de remplacement de télécommande pour la barre de son Samsung HW-K335",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

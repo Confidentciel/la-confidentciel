@@ -1,0 +1,22 @@
+{
+  "_statut": "NON RENSEIGNÉ. Aucun code IR n'a été vérifié pour le HW-K335. Remplacez chaque null par le code appris (chaîne brute ou hexadécimale) depuis une télécommande fonctionnelle. Tant qu'une valeur est null, l'appareil refuse d'envoyer cette touche en mode IR.",
+  "protocole": null,
+  "codes": {
+    "POWER": null,
+    "SOURCE": null,
+    "VOL_UP": null,
+    "VOL_DOWN": null,
+    "MUTE": null,
+    "SOUND": null,
+    "SOUND_EFFECT": null,
+    "SOUND_CONTROL": null,
+    "TONE_UP": null,
+    "TONE_DOWN": null,
+    "PLAY_PAUSE": null,
+    "PREV": null,
+    "NEXT": null,
+    "REPEAT": null,
+    "BT_POWER": null,
+    "T_BUTTON": null
+  }
+}
