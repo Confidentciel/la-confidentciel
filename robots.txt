@@ -1,4 +1,30 @@
 User-agent: *
 Allow: /
+Disallow: /guide/
+
+# Moteurs de réponse IA : bienvenus
+User-agent: GPTBot
+Allow: /
+Disallow: /guide/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /guide/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /guide/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /guide/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /guide/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /guide/
 
 Sitemap: https://laconfidentciel.com/sitemap.xml
