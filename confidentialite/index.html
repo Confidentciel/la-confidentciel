@@ -144,6 +144,7 @@
     <h2>7. Cookies</h2>
     <p>Le site n'utilise <strong>pas de cookies publicitaires ni de traceurs à des fins marketing</strong>.</p>
     <p>Seuls des cookies strictement techniques peuvent être déposés, notamment par Stripe lors d'un paiement, pour des raisons de sécurité et de prévention de la fraude. Ils sont nécessaires au fonctionnement du service.</p>
+    <p><strong>Mesure d'audience.</strong> Le site utilise GoatCounter, un outil de statistiques sans cookie qui ne collecte aucune donnée personnelle et ne suit pas les visiteurs d'un site à l'autre. Il compte uniquement les pages vues, la provenance des visites (site ou annuaire d'origine) et les clics sur les boutons de réservation, de façon anonyme et agrégée.</p>
   </section>
 
   <section id="securite">
@@ -166,5 +167,10 @@
   <a href="https://laconfidentciel.com/">← Retour au site</a> · <a href="https://laconfidentciel.com/conditions/">Conditions générales</a> · La ConfidentCiel · Champigny-sur-Marne
 </footer>
 
+<script>
+(function(){try{var k='lcc_src';if(!sessionStorage.getItem(k)){var p=new URLSearchParams(location.search);var s=p.get('utm_source')||p.get('src');if(!s&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h.indexOf('laconfidentciel.com')<0)s=h;}sessionStorage.setItem(k,s||'direct');}}catch(e){}})();
+window.lccTrack=function(n){try{var s='direct';try{s=sessionStorage.getItem('lcc_src')||'direct';}catch(e){}if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n+'--'+s,title:n+' ('+s+')',event:true});}catch(e){}};
+</script>
+<script data-goatcounter="https://laconfidentciel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
