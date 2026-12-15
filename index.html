@@ -3621,6 +3621,7 @@
   // ── End availability calendar ───────────────────────────────────────────
 
   window.bkOpen = function(preset) {
+    if (window.lccTrack) lccTrack('reservation-ouverte-' + (preset || 'menu'));
     bkReset();
     bk._preset = preset || null;
     document.getElementById('bkOverlay').classList.add('open');
@@ -3864,7 +3865,8 @@
     .then(function(r){ return r.json(); })
     .then(function(data){
       if (data.error) throw new Error(data.error);
-      window.location.href = data.url;
+      if (window.lccTrack) lccTrack('paiement-' + bk.offer);
+      setTimeout(function(){ window.location.href = data.url; }, 300);
     })
     .catch(function(err){
       errEl.textContent = 'Erreur : ' + err.message + '. Réessayez ou contactez-nous au 06 50 34 29 17.';
@@ -3907,5 +3909,10 @@
 })();
 </script>
 
+<script>
+(function(){try{var k='lcc_src';if(!sessionStorage.getItem(k)){var p=new URLSearchParams(location.search);var s=p.get('utm_source')||p.get('src');if(!s&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h.indexOf('laconfidentciel.com')<0)s=h;}sessionStorage.setItem(k,s||'direct');}}catch(e){}})();
+window.lccTrack=function(n){try{var s='direct';try{s=sessionStorage.getItem('lcc_src')||'direct';}catch(e){}if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n+'--'+s,title:n+' ('+s+')',event:true});}catch(e){}};
+</script>
+<script data-goatcounter="https://laconfidentciel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
