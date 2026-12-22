@@ -3387,33 +3387,6 @@
       String(d.getUTCDate()).padStart(2,'0');
   }
 
-  // Dates prises en direct (hors site, Airbnb, LUVIA) : /blocages.json = { nuits:[AAAA-MM-JJ], journees:[AAAA-MM-JJ] }
-  function bkManualFetch() {
-    return fetch('/blocages.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function(r){ return r.ok ? r.json() : {}; })
-      .catch(function(){ return {}; });
-  }
-  function bkApplyManual(man) {
-    var nuits = (man && man.nuits) || [], jours = (man && man.journees) || [];
-    nuits.forEach(function(n){ bkAvailData.add(n); });
-    if (!(bkDayData instanceof Set)) {
-      if (!jours.length) return;
-      bkDayData = new Set();
-      bkAvailData.forEach(function(n){ if (bkAvailData.has(bkDayShift(n, -1))) bkDayData.add(n); });
-    }
-    jours.forEach(function(j){ bkDayData.add(j); });
-    // Même règle que le site : la journée se ferme entre deux nuits prises
-    nuits.forEach(function(n){
-      if (bkAvailData.has(bkDayShift(n, -1))) bkDayData.add(n);
-      if (bkAvailData.has(bkDayShift(n, 1))) bkDayData.add(bkDayShift(n, 1));
-    });
-  }
-  function bkDayShift(ymd, k) {
-    var d = new Date(ymd + 'T12:00:00Z');
-    d.setUTCDate(d.getUTCDate() + k);
-    return bkYMD(d);
-  }
-
   window.bkCalFetch = function() {
     bkAvailData = 'loading';
     document.getElementById('bkCalLoading').style.display = '';
@@ -3425,10 +3398,6 @@
         if(data.error) throw new Error(data.error);
         bkAvailData = new Set(data.blocked);
         bkDayData = data.dayBlocked ? new Set(data.dayBlocked) : null;
-        return bkManualFetch();
-      })
-      .then(function(man){
-        bkApplyManual(man);
         document.getElementById('bkCalLoading').style.display = 'none';
         document.getElementById('bkCalContent').style.display = '';
         bkCalRender();
